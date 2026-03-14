@@ -11,76 +11,44 @@ function App() {
   const [descripcion, setDescripcion] = useState("");
   const [posts, setPosts] = useState([]);
 
-  // Función para obtener los posts y actualizar el estado
   const getPosts = async () => {
-    try {
-      const { data } = await axios.get(`${urlBaseServer}/posts`);
-      setPosts(data);
-    } catch (error) {
-      console.error("Error al obtener los posts:", error);
-    }
+    const { data } = await axios.get(`${urlBaseServer}/posts`);
+    setPosts(data);
   };
 
-  // Cargar los posts al iniciar la aplicación
-  useEffect(() => {
-    getPosts();
-  }, []);
+  useEffect(() => { getPosts(); }, []);
 
-  // Función para agregar un nuevo post
   const agregarPost = async () => {
     const post = { titulo, url: imgSrc, descripcion };
-    try {
-      await axios.post(`${urlBaseServer}/posts`, post);
-      getPosts(); 
-      setTitulo("");
-      setImgSRC("");
-      setDescripcion("");
-    } catch (error) {
-      console.error("Error al agregar el post:", error);
-    }
+    await axios.post(`${urlBaseServer}/posts`, post);
+    getPosts();
+    setTitulo(""); setImgSRC(""); setDescripcion("");
   };
 
-  // este método se utilizará en el siguiente desafío
   const like = async (id) => {
-    await axios.put(urlBaseServer + `/posts/like/${id}`);
+    await axios.put(`${urlBaseServer}/posts/like/${id}`);
     getPosts();
   };
 
-  // este método se utilizará en el siguiente desafío
   const eliminarPost = async (id) => {
-    await axios.delete(urlBaseServer + `/posts/${id}`);
+    await axios.delete(`${urlBaseServer}/posts/${id}`);
     getPosts();
   };
-
-  useEffect(() => {
-    getPosts();
-  }, []);
 
   return (
     <div className="App">
-      <h2 className="py-5 text-center">&#128248; Like Me &#128248;</h2>
+      <h2 className="py-5 text-center">📸 Like Me 📸</h2>
       <div className="row m-auto px-5">
         <div className="col-12 col-sm-4">
-          <Form
-            setTitulo={setTitulo}
-            setImgSRC={setImgSRC}
-            setDescripcion={setDescripcion}
-            agregarPost={agregarPost}
-          />
+          <Form setTitulo={setTitulo} setImgSRC={setImgSRC} setDescripcion={setDescripcion} agregarPost={agregarPost} />
         </div>
         <div className="col-12 col-sm-8 px-5 row posts align-items-start">
-          {posts.map((post, i) => (
-            <Post
-              key={i}
-              post={post}
-              like={like}
-              eliminarPost={eliminarPost}
-            />
+          {posts.map((post) => (
+            <Post key={post.id} post={post} like={like} eliminarPost={eliminarPost} />
           ))}
         </div>
       </div>
     </div>
   );
 }
-
 export default App;

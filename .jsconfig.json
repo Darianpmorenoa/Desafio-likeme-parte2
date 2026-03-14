@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+      "target": "ES6",
+      "module": "commonjs",
+      "checkJs": true,
+      "jsx": "react",
+      "lib": ["dom", "dom.iterable", "esnext"]
+    },
+    "exclude": ["node_modules"]
+  }

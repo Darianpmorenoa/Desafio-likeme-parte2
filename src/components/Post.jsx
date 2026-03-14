@@ -1,37 +1,24 @@
-function Post({
-  post: { id, titulo, img, descripcion, likes },
-  like,
-  eliminarPost,
-}) {
-  return (
-    <div className="card col-12 col-sm-4 d-inline mx-0 px-3">
-      <div className="card-body  p-0">
-        <img
-          className="card-img-top "
-          src={img}
-        />
-        <div className="p-3">
-          <h4 className="card-title">{titulo}</h4>
+function Post({ post, like, eliminarPost }) {
+    const { id, titulo, img, descripcion, likes } = post;
+    return (
+      <div className="card col-12 col-sm-4 m-2 p-0">
+        <img className="card-img-top" src={img} alt={titulo} />
+        <div className="card-body">
+          <h5 className="card-title">{titulo}</h5>
           <p className="card-text">{descripcion}</p>
           <div className="d-flex justify-content-between align-items-center">
             <div>
-              <i
-                onClick={() => like(id)}
-                className={`fa-heart fa-xl ${
-                  likes ? "fa-solid" : "fa-regular"
-                }`}
+              <i 
+                onClick={() => like(id)} 
+                className={`fa-heart fa-xl ${likes > 0 ? "fa-solid" : "fa-regular"} red`} 
+                style={{ cursor: "pointer" }}
               ></i>
               <span className="ms-1">{likes}</span>
             </div>
-            <i
-              onClick={() => eliminarPost(id)}
-              className="fa-solid fa-x"
-            ></i>
+            <button onClick={() => eliminarPost(id)} className="btn btn-light">&times;</button>
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-export default Post;
+    );
+  }
+  export default Post;
